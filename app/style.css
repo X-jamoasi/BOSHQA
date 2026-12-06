@@ -440,7 +440,7 @@ body > .auth-page { display: grid; place-items: center; min-height: 100dvh; max-
   0%, 85% { opacity: 1; }
   100% { opacity: 0; }
 }
-body:has(.auth-card :focus-visible) .brand-intro { display: none; }
+body:has(> .brand-intro) { min-height: 100dvh; background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .brand-intro { display: none; }
 }

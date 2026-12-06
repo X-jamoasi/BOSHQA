@@ -157,24 +157,33 @@ export default function Page() {
   const [session, setSession] = useState(undefined);
   const [intro, setIntro] = useState(true);
   useEffect(() => {
-    if (session !== null) return;
-    const timer = setTimeout(() => setIntro(false), 2750);
-    return () => clearTimeout(timer);
-  }, [session]);
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function skipForReducedMotion() {
+      if (motion.matches) setIntro(false);
+    }
+    skipForReducedMotion();
+    motion.addEventListener('change', skipForReducedMotion);
+    const timer = setTimeout(() => setIntro(false), 2850);
+    return () => {
+      clearTimeout(timer);
+      motion.removeEventListener('change', skipForReducedMotion);
+    };
+  }, []);
   useEffect(() => {
     if (!db) return;
     const { data: { subscription } } = db.auth.onAuthStateChange((_event, current) => setSession(current));
     return () => subscription.unsubscribe();
   }, []);
 
+  if (intro) return <div className="brand-intro" aria-hidden="true"
+    onAnimationEnd={event => {
+      if (event.target === event.currentTarget && event.animationName === 'brand-intro-fade') setIntro(false);
+    }}><span>boshqa<span>.</span></span></div>;
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return <AuthCard title="Hisobga kirish" description="Ilovani ishga tushirish uchun Supabase loyiha manzili va ochiq kalitini sozlang." />;
   }
   if (session === undefined) return <AuthCard title="Hisobga kirish"><p role="status">Hisob yuklanmoqda…</p></AuthCard>;
-  if (!session) return <>
-    <Auth />
-    {intro && <div className="brand-intro" aria-hidden="true"><span>boshqa<span>.</span></span></div>}
-  </>;
+  if (!session) return <Auth />;
   if (session.user.app_metadata.must_change_password === true) return <ChangePassword session={session} />;
   if (session.user.app_metadata.boshqa_kind === 'store') return <StoreWorkspace key={session.user.id} db={db} session={session} />;
   return <Workspace key={session.user.id} session={session} />;
