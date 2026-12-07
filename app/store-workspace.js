@@ -23,7 +23,7 @@ const orderStatus={pending:'Kutilmoqda',approved:'Tasdiqlangan',shipped:'Jo‘na
 const decisionText={accepted:'Do‘kon qabul qilgan',rejected:'Do‘kon rad etgan'};
 const activeStatus=['pending','approved','shipped'];
 
-export default function StoreWorkspace({ db, session }) {
+export default function StoreWorkspace({ db, session, onSignOut }) {
   const basket = useBasket();
   const [view,setView]=useState('overview');
   const [data,setData]=useState(null);
@@ -94,7 +94,7 @@ export default function StoreWorkspace({ db, session }) {
 
   return <DashboardShell links={data?links:[]} view={view} selectView={setView}
     name={session.user.user_metadata?.full_name||accountLogin(session.user)||'Do‘kon egasi'} role="Do‘kon egasi"
-    company={profile} companies={[]} signOut={()=>db.auth.signOut()} openAI={data?()=>setAiSignal(value=>value+1):undefined}
+    company={profile} companies={[]} signOut={onSignOut ?? (()=>db.auth.signOut())} openAI={data?()=>setAiSignal(value=>value+1):undefined}
     assistant={data&&<AiChat company={null} role="store" token={session.access_token} home={view==='overview'} openSignal={aiSignal} />}>
     {notice&&<p role="status">{notice}</p>}
     {!data&&(notice?<button className="secondary" onClick={initialize}>Qayta tekshirish</button>:<PanelState kind="loading">Do‘kon yuklanmoqda…</PanelState>)}
