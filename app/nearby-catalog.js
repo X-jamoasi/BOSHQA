@@ -11,17 +11,6 @@ function GroupSelect({ groups, selected }) {
   </select>;
 }
 
-function ProductFields({ groups }) {
-  return <>
-    <label>Mahsulot nomi<input name="name" required maxLength={120} /></label>
-    <label>Birlik<input name="unit" defaultValue="dona" required maxLength={20} /></label>
-    <label>Narx (so‘m)<input name="price" type="number" min="0" max="999999999" required /></label>
-    <label>Qoldiq<input name="stock" type="number" min="0" max="999999999" required /></label>
-    <label>Katalog<GroupSelect groups={groups} /></label>
-    <label><input name="available" type="checkbox" /> Katalogda ko‘rsatish</label>
-  </>;
-}
-
 function PromoForm({ products, save, busy }) {
   const [kind, setKind] = useState('percent');
   return <form className="nearby-shop-operations" onSubmit={event => save(event, 'add_promo')}>
@@ -88,13 +77,6 @@ export default function NearbyCatalog({ token, view }) {
     {notice && <p role="status">{notice}</p>}
     {!data && !notice && <p role="status">Yuklanmoqda…</p>}
     {data && <div className="dashboard-grid">
-      {view === 'nearby-add' && <section>
-        <h2>Yangi mahsulot</h2>
-        <form className="nearby-shop-operations" onSubmit={event => save(event, 'create_item')}>
-          <ProductFields groups={data.groups} />
-          <button disabled={busy}>Mahsulotni saqlash</button>
-        </form>
-      </section>}
       {view === 'nearby-catalog' && <>
         <section>
           <h2>Katalog yaratish</h2>
