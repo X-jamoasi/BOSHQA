@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Banknote, ClipboardList, Percent, TriangleAlert, WalletCards } from 'lucide-react';
 import { accountLogin } from '../lib/accounts';
 import { groupOrderLines, groupOrderStatus, groupOrderTotal } from '../lib/order-groups';
+import NearbySales from './nearby-sales';
 import VoiceOrder from './voice-order';
 import WorkspaceBackup from './workspace-backup';
 import OrderDocuments, { canDownloadOrder, formatOrderNumber, OrderDownload } from './order-documents';
@@ -16,7 +17,7 @@ import { Basket, StoreMarket, useBasket } from './marketplace';
 
 const links = [
   ['overview','Bosh sahifa'],['receivables','Qarzlar'],['companies','Firmalar'],['telegram','Telegram bot'],
-  ['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
+  ['nearby','Nearby savdosi'],['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
 ];
 const orderStatus={pending:'Kutilmoqda',approved:'Tasdiqlangan',shipped:'Jo‘natilgan',delivered:'Yetkazilgan',rejected:'Firma rad etgan'};
 const decisionText={accepted:'Do‘kon qabul qilgan',rejected:'Do‘kon rad etgan'};
@@ -167,6 +168,7 @@ export default function StoreWorkspace({ db, session }) {
           :<p>Yetkazish muddati belgilangan faol buyurtmalarda kechikish topilmadi.</p>}
       </section>
     </div>}
+    {data&&view==='nearby'&&<NearbySales token={session.access_token} />}
   </DashboardShell>;
 }
 
