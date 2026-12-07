@@ -585,3 +585,16 @@ body:has(.auth-card :focus-visible) .brand-intro { display: none; }
 
 .inventory-operation-form { display: grid; gap: 12px; align-items: start; }
 .inventory-operation-form select { max-width: min(270px, 100%); }
+
+.nearby-shop-operations {
+  display: grid;
+  gap: .65rem;
+  margin-block: 1rem;
+}
+.nearby-shop-operations form, .nearby-shift {
+  display: grid;
+  gap: .6rem;
+}
+.nearby-shop-operations form { margin-block: .75rem; }
+.nearby-shift { margin-block: .75rem; }
+.nearby-shift > div { display: flex; flex-wrap: wrap; gap: .6rem; }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import NearbyShopOperations from './nearby-shop-operations';
 
 const labels = { pending: 'Yangi', accepted: 'Qabul qilingan', fulfilled: 'Yakunlangan', cancelled: 'Bekor qilingan' };
 
@@ -92,6 +93,7 @@ export default function NearbySales({ token }) {
         : !result.data ? <p>Bu do‘konni Nearby superadmin panelida yuqoridagi ID orqali ulang.</p>
         : <>
           <h3>{result.data.shop.name}</h3>
+          <NearbyShopOperations request={request} />
           <button disabled={busy} onClick={() => run(refresh)}>Yangilash</button>
           <details><summary>Mahsulot qo‘shish</summary><ProductForm key={version} submit={submit} busy={busy} /></details>
           <h3>Mahsulotlar</h3>
