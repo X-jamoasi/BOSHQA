@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Banknote, ClipboardList, Percent, TriangleAlert, WalletCards } from 'lucide-react';
 import { accountLogin } from '../lib/accounts';
 import { groupOrderLines, groupOrderStatus, groupOrderTotal } from '../lib/order-groups';
+import NearbyCatalog from './nearby-catalog';
 import NearbySales, { NearbySettings } from './nearby-sales';
 import VoiceOrder from './voice-order';
 import WorkspaceBackup from './workspace-backup';
@@ -17,7 +18,7 @@ import { Basket, StoreMarket, useBasket } from './marketplace';
 
 const links = [
   ['overview','Bosh sahifa'],['receivables','Qarzlar'],['companies','Firmalar'],['telegram','Telegram bot'],
-  ['nearby','Nearby savdosi'],['shop-operations','Ish vaqti va yetkazish'],['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
+  ['nearby','Nearby savdosi'],['nearby-add','Mahsulot qo‘shish'],['nearby-catalog','Katalog'],['nearby-promos','Chegirmalar'],['shop-operations','Ish vaqti va yetkazish'],['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
 ];
 const orderStatus={pending:'Kutilmoqda',approved:'Tasdiqlangan',shipped:'Jo‘natilgan',delivered:'Yetkazilgan',rejected:'Firma rad etgan'};
 const decisionText={accepted:'Do‘kon qabul qilgan',rejected:'Do‘kon rad etgan'};
@@ -172,6 +173,7 @@ export default function StoreWorkspace({ db, session, onSignOut }) {
       </section>
     </div>}
     {data&&view==='nearby'&&<NearbySales token={session.access_token} />}
+    {data&&['nearby-add','nearby-catalog','nearby-promos'].includes(view)&&<NearbyCatalog key={view} token={session.access_token} view={view} />}
     {data&&view==='shop-operations'&&<NearbySettings token={session.access_token} />}
   </DashboardShell>;
 }
