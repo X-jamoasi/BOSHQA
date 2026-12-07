@@ -5,6 +5,7 @@ import { Banknote, ClipboardList, Percent, TriangleAlert, WalletCards } from 'lu
 import { accountLogin } from '../lib/accounts';
 import { groupOrderLines, groupOrderStatus, groupOrderTotal } from '../lib/order-groups';
 import NearbyProducts from './nearby-products';
+import './store-workspace-theme.css';
 import NearbyCategories from './nearby-categories';
 import NearbyCatalog from './nearby-catalog';
 import NearbySales, { NearbySettings } from './nearby-sales';
@@ -95,7 +96,7 @@ export default function StoreWorkspace({ db, session, onSignOut }) {
   const dueSoon=data?.debts.filter(item=>item.due_on&&item.due_on<=nextWeek) || [];
   const late=data?.orders.filter(order=>activeStatus.includes(order.status)&&order.expected_delivery_date&&order.expected_delivery_date<today) || [];
 
-  return <DashboardShell links={data?links:[]} view={view} selectView={setView}
+  return <DashboardShell storeWorkspace links={data?links:[]} view={view} selectView={setView}
     name={session.user.user_metadata?.full_name||accountLogin(session.user)||'Do‘kon egasi'} role="Do‘kon egasi"
     company={profile} companies={[]} signOut={onSignOut ?? (()=>db.auth.signOut())} openAI={data?()=>setAiSignal(value=>value+1):undefined}
     assistant={data&&<AiChat company={null} role="store" token={session.access_token} home={view==='overview'} openSignal={aiSignal} />}>
@@ -103,14 +104,16 @@ export default function StoreWorkspace({ db, session, onSignOut }) {
     {!data&&(notice?<button className="secondary" onClick={initialize}>Qayta tekshirish</button>:<PanelState kind="loading">Do‘kon yuklanmoqda…</PanelState>)}
     {data&&<header className="page-header">
       <h1>{links.find(([id])=>id===view)[1]}</h1>
-      {profile?.code && <button type="button" className="secondary" onClick={() => setView('store')}>
-        Do‘kon ID <code>{profile.code}</code>
-      </button>}
+      <div className="store-page-actions">
+        {profile?.code && <button type="button" className="store-id-button secondary" onClick={() => setView('store')}>
+          <span>Do‘kon ID</span><code>{profile.code}</code>
+        </button>}
+        {view === 'overview' && <button type="button" className="action" onClick={() => setView('shop-operations')}>
+          Ish vaqti va yetkazish
+        </button>}
+      </div>
     </header>}
     {data&&view==='overview'&&<>
-      <button type="button" className="secondary" onClick={() => setView('shop-operations')}>
-        Ish vaqti va yetkazishni sozlash
-      </button>
       <Metrics values={[
         ['Shu oy tasdiqlangan xarajat',formatMoney(stats.monthly_expenses),Banknote],
         ['O‘tgan oyga nisbatan',stats.change_percent==null?'—':stats.change_percent+'%',Percent,'Tasdiqlangan to‘lovlar'],

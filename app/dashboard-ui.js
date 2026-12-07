@@ -26,7 +26,7 @@ export function formatDashboardDate(value, short = false) {
 }
 export const formatCount = value => counts.format(value);
 
-export function DashboardShell({ links, view, selectView, name, role, company, companies, selected, selectCompany, signOut, openAI, children, assistant }) {
+export function DashboardShell({ links, view, selectView, name, role, company, companies, selected, selectCompany, signOut, openAI, children, assistant, storeWorkspace = false }) {
   const [collapsed, setCollapsed] = useState(false);
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -79,7 +79,7 @@ export function DashboardShell({ links, view, selectView, name, role, company, c
     if (mobile && collapsed) nav.current?.querySelector('button[aria-current], button')?.focus();
   }, [mobile, collapsed]);
 
-  return <div className={'workspace-frame' + (collapsed ? ' sidebar-toggled' : '')}>
+  return <div className={'workspace-frame' + (storeWorkspace ? ' store-workspace' : '') + (collapsed ? ' sidebar-toggled' : '')}>
     <aside ref={nav} className="workspace-sidebar" id="workspace-navigation">
       <BrandWordmark />
       <button type="button" className="mobile-menu-close secondary" onClick={closeMenu}>Yopish</button>
