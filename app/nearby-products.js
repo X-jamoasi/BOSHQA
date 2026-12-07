@@ -4,26 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDownUp, Box, ChevronLeft, ChevronRight, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { useNearbyRequest } from './nearby-sales';
 import { formatMoney } from './sales';
+import { prepareCatalogImage } from '../lib/catalog-image';
 import './nearby-products.css';
 
-async function productImage(file) {
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
-    throw new Error('8 MB gacha JPG, PNG yoki WebP rasm tanlang.');
-  }
-  const bitmap = await createImageBitmap(file);
-  try {
-    const scale = Math.min(1, 640 / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const image = canvas.toDataURL('image/webp', .78);
-    if (image.length > 350000) throw new Error('Rasm hajmi katta. Kichikroq rasm tanlang.');
-    return image;
-  } finally {
-    bitmap.close();
-  }
-}
 
 function ProductDialog({ dialog, groups, busy, save, remove, dismiss, children }) {
   const modal = useRef(null);
@@ -192,7 +175,7 @@ export default function NearbyProducts({ token }) {
       remove={item => change('product_delete', { id: item.id }, true)}
       save={(form, item, removeImage) => change('product_save', async () => {
         const { image, ...fields } = Object.fromEntries(form);
-        const resized = image?.size ? await productImage(image) : removeImage ? '' : undefined;
+        const resized = image?.size ? await prepareCatalogImage(image) : removeImage ? '' : undefined;
         return { ...fields, id: item?.id, previousStock: item?.stock_quantity,
           available: fields.available === 'on', image: resized };
       }, true)}>

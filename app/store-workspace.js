@@ -5,6 +5,7 @@ import { Banknote, ClipboardList, Percent, TriangleAlert, WalletCards } from 'lu
 import { accountLogin } from '../lib/accounts';
 import { groupOrderLines, groupOrderStatus, groupOrderTotal } from '../lib/order-groups';
 import NearbyProducts from './nearby-products';
+import NearbyCategories from './nearby-categories';
 import NearbyCatalog from './nearby-catalog';
 import NearbySales, { NearbySettings } from './nearby-sales';
 import VoiceOrder from './voice-order';
@@ -19,7 +20,7 @@ import { Basket, StoreMarket, useBasket } from './marketplace';
 
 const links = [
   ['overview','Bosh sahifa'],['receivables','Qarzlar'],['companies','Firmalar'],['telegram','Telegram bot'],
-  ['nearby','Nearby savdosi'],['nearby-products','Mahsulotlar'],['nearby-catalog','Katalog'],['nearby-promos','Chegirmalar'],['shop-operations','Ish vaqti va yetkazish'],['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
+  ['nearby','Nearby savdosi'],['nearby-products','Mahsulotlar'],['nearby-catalog','Kategoriyalar'],['nearby-promos','Chegirmalar'],['shop-operations','Ish vaqti va yetkazish'],['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
 ];
 const orderStatus={pending:'Kutilmoqda',approved:'Tasdiqlangan',shipped:'Jo‘natilgan',delivered:'Yetkazilgan',rejected:'Firma rad etgan'};
 const decisionText={accepted:'Do‘kon qabul qilgan',rejected:'Do‘kon rad etgan'};
@@ -180,7 +181,8 @@ export default function StoreWorkspace({ db, session, onSignOut }) {
     </div>}
     {data&&view==='nearby-products'&&<NearbyProducts token={session.access_token} />}
     {data&&view==='nearby'&&<NearbySales token={session.access_token} />}
-    {data&&['nearby-catalog','nearby-promos'].includes(view)&&<NearbyCatalog key={view} token={session.access_token} view={view} />}
+    {data&&view==='nearby-catalog'&&<NearbyCategories token={session.access_token} />}
+    {data&&view==='nearby-promos'&&<NearbyCatalog token={session.access_token} view={view} />}
     {data&&view==='shop-operations'&&<NearbySettings token={session.access_token} />}
   </DashboardShell>;
 }
