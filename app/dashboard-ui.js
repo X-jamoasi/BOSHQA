@@ -5,7 +5,7 @@ import BrandWordmark from './brand';
 import { Boxes, Building2, CalendarDays, ChevronDown, ClipboardList, House, LayoutGrid, LogOut, Menu, Search, Settings2, Sparkles, Users, WalletCards, Store, Percent, Send, ReceiptText, ShoppingBasket, Archive, Inbox, CircleAlert } from 'lucide-react';
 
 const icons = {
-  'shop-operations': CalendarDays,
+  'shop-operations': CalendarDays, 'nearby-add': Boxes, 'nearby-catalog': LayoutGrid, 'nearby-promos': Percent,
   backup: Archive, documents: ReceiptText, offers: Send, basket: ShoppingBasket, overview: House, shops: Store, store: Store, discounts: Percent, subscriptions: WalletCards, receivables: ReceiptText, telegram: Send, agent: Sparkles, products: Boxes, catalog: Boxes, staff: Users, orders: ClipboardList,
   ai: Sparkles, assistant: Sparkles, profile: Settings2, companies: Building2, monitoring: Sparkles, revenue: WalletCards, activity: ClipboardList,
 };

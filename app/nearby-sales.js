@@ -30,7 +30,7 @@ function ProductForm({ product, submit, busy }) {
   </form>;
 }
 
-function useNearbyRequest(token) {
+export function useNearbyRequest(token) {
   return useCallback(async (operation, payload, signal) => {
     const response = await fetch('/api/nearby-sales', {
       method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -114,6 +114,9 @@ export default function NearbySales({ token }) {
           {!result.data.orders.length && <p>Buyurtmalar yo‘q.</p>}
           {result.data.orders.map(order => <article key={order.id}>
             <p>#{order.id} · {order.product_name} × {order.quantity} · {labels[order.status]}</p>
+            {order.total_uzs != null && <p>{order.total_uzs.toLocaleString('uz-UZ')} so‘m
+              {order.discount_uzs > 0 && <> · {order.promo_code} −{order.discount_uzs.toLocaleString('uz-UZ')} so‘m</>}
+            </p>}
             {(order.status === 'pending' || order.status === 'accepted') && <>
               <button disabled={busy} onClick={() => submit('order_status', {
                 id: order.id, status: order.status === 'pending' ? 'accepted' : 'fulfilled',
