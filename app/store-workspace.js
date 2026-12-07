@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Banknote, ClipboardList, Percent, TriangleAlert, WalletCards } from 'lucide-react';
 import { accountLogin } from '../lib/accounts';
 import { groupOrderLines, groupOrderStatus, groupOrderTotal } from '../lib/order-groups';
-import NearbySales from './nearby-sales';
+import NearbySales, { NearbySettings } from './nearby-sales';
 import VoiceOrder from './voice-order';
 import WorkspaceBackup from './workspace-backup';
 import OrderDocuments, { canDownloadOrder, formatOrderNumber, OrderDownload } from './order-documents';
@@ -17,7 +17,7 @@ import { Basket, StoreMarket, useBasket } from './marketplace';
 
 const links = [
   ['overview','Bosh sahifa'],['receivables','Qarzlar'],['companies','Firmalar'],['telegram','Telegram bot'],
-  ['nearby','Nearby savdosi'],['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
+  ['nearby','Nearby savdosi'],['shop-operations','Ish vaqti va yetkazish'],['orders','Buyurtmalar'],['documents','Kvitansiyalar'],['offers','Takliflar'],['basket','Savat'],['store','Do‘kon'],['backup','Zaxiralash'],['assistant','AI nazorati'],
 ];
 const orderStatus={pending:'Kutilmoqda',approved:'Tasdiqlangan',shipped:'Jo‘natilgan',delivered:'Yetkazilgan',rejected:'Firma rad etgan'};
 const decisionText={accepted:'Do‘kon qabul qilgan',rejected:'Do‘kon rad etgan'};
@@ -100,6 +100,9 @@ export default function StoreWorkspace({ db, session, onSignOut }) {
     {!data&&(notice?<button className="secondary" onClick={initialize}>Qayta tekshirish</button>:<PanelState kind="loading">Do‘kon yuklanmoqda…</PanelState>)}
     {data&&<header className="page-header"><h1>{links.find(([id])=>id===view)[1]}</h1></header>}
     {data&&view==='overview'&&<>
+      <button type="button" className="secondary" onClick={() => setView('shop-operations')}>
+        Ish vaqti va yetkazishni sozlash
+      </button>
       <Metrics values={[
         ['Shu oy tasdiqlangan xarajat',formatMoney(stats.monthly_expenses),Banknote],
         ['O‘tgan oyga nisbatan',stats.change_percent==null?'—':stats.change_percent+'%',Percent,'Tasdiqlangan to‘lovlar'],
@@ -169,6 +172,7 @@ export default function StoreWorkspace({ db, session, onSignOut }) {
       </section>
     </div>}
     {data&&view==='nearby'&&<NearbySales token={session.access_token} />}
+    {data&&view==='shop-operations'&&<NearbySettings token={session.access_token} />}
   </DashboardShell>;
 }
 

@@ -30,13 +30,8 @@ function ProductForm({ product, submit, busy }) {
   </form>;
 }
 
-export default function NearbySales({ token }) {
-  const [result, setResult] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState('');
-  const [version, setVersion] = useState(0);
-
-  const request = useCallback(async (operation, payload, signal) => {
+function useNearbyRequest(token) {
+  return useCallback(async (operation, payload, signal) => {
     const response = await fetch('/api/nearby-sales', {
       method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
       body: JSON.stringify({ operation, payload }), signal,
@@ -45,6 +40,20 @@ export default function NearbySales({ token }) {
     if (!response.ok) throw new Error(body.error);
     return body;
   }, [token]);
+}
+
+export function NearbySettings({ token }) {
+  const request = useNearbyRequest(token);
+  return <NearbyShopOperations request={request} />;
+}
+
+export default function NearbySales({ token }) {
+  const [result, setResult] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [version, setVersion] = useState(0);
+
+  const request = useNearbyRequest(token);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -93,7 +102,6 @@ export default function NearbySales({ token }) {
         : !result.data ? <p>Bu do‘konni Nearby superadmin panelida yuqoridagi ID orqali ulang.</p>
         : <>
           <h3>{result.data.shop.name}</h3>
-          <NearbyShopOperations request={request} />
           <button disabled={busy} onClick={() => run(refresh)}>Yangilash</button>
           <details><summary>Mahsulot qo‘shish</summary><ProductForm key={version} submit={submit} busy={busy} /></details>
           <h3>Mahsulotlar</h3>
