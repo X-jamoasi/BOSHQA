@@ -97,9 +97,9 @@ export default function NearbySales({ token }) {
     {notice && <p role="status">{notice}</p>}
     {!result && !notice && <p>Yuklanmoqda…</p>}
     {result && <>
-      <p>BOSHQA do‘kon ID <code>{result.storeId}</code></p>
+      <p>Do‘kon ID <code>{result.storeCode}</code></p>
       {!result.configured ? <p>Nearby bazasi hali ulanmagan.</p>
-        : !result.data ? <p>Bu do‘konni Nearby superadmin panelida yuqoridagi ID orqali ulang.</p>
+        : !result.data ? <p>Bu do‘kon hali Nearby katalogiga ulanmagan.</p>
         : <>
           <h3>{result.data.shop.name}</h3>
           <button disabled={busy} onClick={() => run(refresh)}>Yangilash</button>

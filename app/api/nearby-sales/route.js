@@ -24,7 +24,7 @@ export async function POST(request) {
   if (accessError || !storeId) return reply({ error: 'Faol do‘kon egasi hisobi kerak.' }, 403);
 
   const { NEARBY_SUPABASE_URL, NEARBY_SUPABASE_SECRET_KEY } = process.env;
-  if (!NEARBY_SUPABASE_URL || !NEARBY_SUPABASE_SECRET_KEY) return reply({ storeId, configured: false });
+  if (!NEARBY_SUPABASE_URL || !NEARBY_SUPABASE_SECRET_KEY) return reply({ storeCode: workspace.profile.code, configured: false });
   const nearby = createClient(NEARBY_SUPABASE_URL, NEARBY_SUPABASE_SECRET_KEY, { auth: options });
   const functionName = catalogOperations.includes(input.operation) ? 'boshqa_store_catalog'
     : shopOperations.includes(input.operation) ? 'boshqa_store_operations' : 'boshqa_store_sales';
@@ -47,5 +47,5 @@ export async function POST(request) {
     if (error.code === '40001') return reply({ error: 'Qoldiq o‘zgargan. Ro‘yxatni yangilang.' }, 409);
     return reply({ error: 'Nearby amalini bajarib bo‘lmadi.' }, 502);
   }
-  return reply({ storeId, configured: true, data });
+  return reply({ storeCode: workspace.profile.code, configured: true, data });
 }

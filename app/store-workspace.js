@@ -99,7 +99,12 @@ export default function StoreWorkspace({ db, session, onSignOut }) {
     assistant={data&&<AiChat company={null} role="store" token={session.access_token} home={view==='overview'} openSignal={aiSignal} />}>
     {notice&&<p role="status">{notice}</p>}
     {!data&&(notice?<button className="secondary" onClick={initialize}>Qayta tekshirish</button>:<PanelState kind="loading">Do‘kon yuklanmoqda…</PanelState>)}
-    {data&&<header className="page-header"><h1>{links.find(([id])=>id===view)[1]}</h1></header>}
+    {data&&<header className="page-header">
+      <h1>{links.find(([id])=>id===view)[1]}</h1>
+      {profile?.code && <button type="button" className="secondary" onClick={() => setView('store')}>
+        Do‘kon ID <code>{profile.code}</code>
+      </button>}
+    </header>}
     {data&&view==='overview'&&<>
       <button type="button" className="secondary" onClick={() => setView('shop-operations')}>
         Ish vaqti va yetkazishni sozlash
